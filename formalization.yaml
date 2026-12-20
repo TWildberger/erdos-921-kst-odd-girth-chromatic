@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #921 (JSP-000765): Largest Odd Girth of k-Chromatic n-Vertex Graphs — Kierstead–Szemerédi–Trotter Theorem and Combinatorial Schrijver Stable-Kneser Lower Bound'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib and Google DeepMind FormalConjectures formalization
+    for Erdős Problem #921 / JSP-000765 (asymptotic order of the largest odd girth f_k(n) among
+    k-chromatic n-vertex simple graphs for all k >= 4, f_k(n) ~ n^{1/(k-2)}). Matches
+    SimpleGraph.cycleLengths, SimpleGraph.oddCycleLengths, and Erdos921.erdos_921 from
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Circumference.lean and
+    FormalConjectures/ErdosProblems/921.lean verbatim, and establishes both directions entirely
+    combinatorially with zero topological dependencies, zero sorrys, zero native_decide, and zero
+    custom axioms:
+    (1) Upper bound (c_2 = 8 * (k - 2) + 1): formalizes H. A. Kierstead, E. Szemerédi, and
+    W. T. Trotter (1984, Combinatorica 4, 183–185, Lemma 2 and Theorem 1 at c = 2) via shortest-walk
+    parity 2-coloring of bounded-radius walk-balls in graphs of large odd girth together with
+    extremal-cardinality 2-colorable subset induction (Erdos921.kst_finite_odd_cycle_upper_bound);
+    (2) Lower bound (c_1 = 1 / (2 * (k - 2))): constructs padded Schrijver stable-Kneser graphs
+    SG(2m + k - 2, m) on Fin n, proves the cyclic 2-stability gap-compression vertex bound
+    |V(SG(2m + d, m))| <= 2 * (m + d)^d, proves the odd-cycle double-counting lower bound
+    2 * m + d <= d * l, gives the explicit (d + 2)-coloring, and proves non-(d + 1)-colorability
+    via F. Meunier's greedy alternating-subsequence reduction (Erdos921.schrijver_chromatic_and_odd_girth)
+    to a self-contained combinatorial proof of the Octahedral Tucker's Lemma via Prescott–Su
+    hemisphere flag-parity double counting (Erdos921.octahedral_tucker).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C15'
+  - '05C38'
+  - '68V20'
+sources:
+- title: 'On coloring graphs with locally small chromatic number'
+  authors:
+  - Henry A. Kierstead
+  - Endre Szemerédi
+  - William T. Trotter
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1007/BF02579219
+  location: 'Combinatorica 4 (1984), 183-185'
+  note: >-
+    Proves Lemma 2 and Theorem 1 (c = 2 case), showing that every k-chromatic n-vertex graph
+    (k >= 4, n <= s^{k-2}) contains an odd cycle of length at most 4(k - 2)s + 1, establishing
+    the upper-bound half of Erdos921.erdos_921 (Erdos921.kst_finite_odd_cycle_upper_bound).
+- title: 'Problems and results in chromatic graph theory'
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/921
+  location: 'Proof Techniques in Graph Theory (Proc. Second Ann Arbor Graph Theory Conf., 1968), Academic Press (1969), 27-35'
+  note: >-
+    Poses Erdős Problem #921 on the asymptotic growth of the largest odd-cycle threshold f_k(n)
+    among k-chromatic n-vertex graphs for k >= 4, following Gallai's 1963 construction.
+- title: 'Kritische Graphen. I'
+  authors:
+  - Tibor Gallai
+  type: paper
+  relationship: cites
+  id: https://www.erdosproblems.com/921
+  location: 'Magyar Tud. Akad. Mat. Kutató Int. Közl. 8 (1963), 165-192'
+  note: >-
+    Establishes early lower-bound constructions of k-chromatic graphs without short odd cycles.
+- title: 'Vertex-critical subgraphs of Kneser graphs'
+  authors:
+  - Alexander Schrijver
+  type: paper
+  relationship: formalizes
+  id: https://ir.cwi.nl/pub/19129
+  location: 'Nieuw Archief voor Wiskunde (3) 26 (1978), 454-461'
+  note: >-
+    Introduces the cyclically 2-stable Kneser subgraphs SG(2m + d, m) with chromatic number d + 2
+    and O_d(m^d) vertices used for the lower-bound construction (Erdos921.schrijver_chromatic_and_odd_girth).
+- title: 'The chromatic number of almost stable Kneser hypergraphs'
+  authors:
+  - Frédéric Meunier
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/0912.4748
+  location: https://doi.org/10.1016/j.jcta.2011.02.010
+  note: >-
+    Section 4 gives the combinatorial reduction from non-(d + 1)-colorability of Schrijver's
+    stable Kneser graph SG(2m + d, m) to the Octahedral Tucker's Lemma on {-1, 0, +1}^{2m+d}.
+- title: 'A constructive proof of Ky Fan''s generalization of Tucker''s lemma'
+  authors:
+  - Timothy Prescott
+  - Francis Edward Su
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1080/00029890.2005.11920180
+  location: 'American Mathematical Monthly 112 (2005), 151-154'
+  note: >-
+    Inspires the finite hemisphere flag-parity double-counting induction used to prove the
+    combinatorial Octahedral Tucker's Lemma (Erdos921.octahedral_tucker) without homology or
+    topological fixed-point theory.
+- title: 'FormalConjectures/ErdosProblems/921.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/921.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/921.lean
+  license: Apache-2.0
+  note: >-
+    Matches SimpleGraph.cycleLengths, SimpleGraph.oddCycleLengths, and Erdos921.erdos_921
+    verbatim and proves Erdos921.erdos_921 unconditionally for all k >= 4.
+status:
+  scope: >-
+    Complete unconditional proof of Erdos921.erdos_921 for all k >= 4 together with public
+    companion theorems Erdos921.kst_finite_odd_cycle_upper_bound,
+    Erdos921.schrijver_chromatic_and_odd_girth, and Erdos921.octahedral_tucker (0 sorrys,
+    0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      prefix audit, external leanchecker replay, source-hygiene checks, and metadata validation.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for byte-for-byte declaration alignment with Challenge.lean and
+    FormalConjectures/ErdosProblems/921.lean, non-vacuity of chromaticNumber = (k : ENat) and
+    oddCycleLengths witnesses, zero native_decide / ofReduceBool usage, and standard axiom
+    footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos921
+  statements:
+  - source: 'FormalConjectures/ErdosProblems/921.lean (Erdős Problem #921; Kierstead–Szemerédi–Trotter 1984)'
+    lean: Erdos921.erdos_921
+    module: Solution
+    status: proved
+    note: >-
+      Unconditional two-sided asymptotic order f_k(n) ~ n^{1/(k-2)} for every k >= 4 with
+      explicit positive constants c_1 = 1 / (2 * (k - 2)) and c_2 = 8 * (k - 2) + 1.
+  - source: 'Kierstead, Szemerédi, and Trotter (1984), Combinatorica 4, Lemma 2 & Theorem 1 (c = 2)'
+    lean: Erdos921.kst_finite_odd_cycle_upper_bound
+    module: Solution
+    status: proved
+    note: >-
+      Finite-n upper bound: for k >= 4, n >= 1, s >= 1 with n <= s^{k-2}, every k-chromatic
+      graph on Fin n has an odd cycle of length l <= 4(k - 2)s + 1.
+  - source: 'Schrijver (1978) & Meunier (2011, arXiv:0912.4748 §4) stable-Kneser chromatic and odd-girth theorem'
+    lean: Erdos921.schrijver_chromatic_and_odd_girth
+    module: Solution
+    status: proved
+    note: >-
+      Proves |V(SG(2m + d, m))| <= 2(m + d)^d, chromaticNumber = d + 2, and 2m + d <= d * l for
+      every odd cycle length l in SG(2m + d, m) (d >= 2, m >= 2).
+  - source: 'Tucker (1945) / Ky Fan (1952) / Prescott–Su (2005) Octahedral Tucker''s Lemma'
+    lean: Erdos921.octahedral_tucker
+    module: Solution
+    status: proved
+    note: >-
+      Purely combinatorial parity proof of the Octahedral Tucker's Lemma on {-1, 0, +1}^N for
+      antipodal labelings into {+-1, ..., +-(N - 1)}.
+acknowledgements: >-
+  Mathematical credit belongs to Tibor Gallai (1963), Paul Erdős (1969), Alexander Schrijver
+  (1978), Henry A. Kierstead, Endre Szemerédi, and William T. Trotter (1984), Timothy Prescott
+  and Francis Edward Su (2005), and Frédéric Meunier (2006/2011). We thank Google DeepMind's
+  Formal Conjectures authors for FormalConjectures/ErdosProblems/921.lean and the Mathlib
+  community for Mathlib's SimpleGraph and Finset libraries.
